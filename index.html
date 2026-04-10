@@ -3,31 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hangman Game</title>
+  <title>Hangman Deluxe</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <h1>Hangman</h1>
-    <p class="subtitle">Guess the word before the drawing is complete.</p>
-
-    <div class="game-card">
-      <div class="left-panel">
-        <pre id="hangmanDrawing" class="drawing"></pre>
-        <div class="stats">
-          <p><strong>Hint:</strong> <span id="hint"></span></p>
-          <p><strong>Wrong letters:</strong> <span id="wrongLetters">None</span></p>
-          <p><strong>Remaining guesses:</strong> <span id="remaining"></span></p>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Hangman Deluxe</h1>
+        <p class="subtitle">Pick a category, choose difficulty, and start guessing.</p>
+      </div>
+      <div class="scoreboard">
+        <div class="score-box">
+          <span>Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="score-box">
+          <span>Wins</span>
+          <strong id="wins">0</strong>
+        </div>
+        <div class="score-box">
+          <span>Losses</span>
+          <strong id="losses">0</strong>
         </div>
       </div>
+    </header>
 
-      <div class="right-panel">
-        <div id="word" class="word"></div>
-        <p id="message" class="message"></p>
-        <div id="keyboard" class="keyboard"></div>
-        <button id="restartBtn" class="restart-btn">New Game</button>
-      </div>
-    </div>
+    <main class="game-shell">
+      <section class="controls card">
+        <div class="control-group">
+          <label for="categorySelect">Category</label>
+          <select id="categorySelect"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="difficultySelect">Difficulty</label>
+          <select id="difficultySelect">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+
+        <div class="control-buttons">
+          <button id="newGameBtn" class="btn primary">New Game</button>
+          <button id="soundToggleBtn" class="btn secondary">Sound: On</button>
+        </div>
+      </section>
+
+      <section class="game-grid">
+        <div class="left card">
+          <div class="status-row">
+            <span class="pill" id="categoryPill">Category: -</span>
+            <span class="pill" id="difficultyPill">Difficulty: Medium</span>
+          </div>
+
+          <pre id="hangmanDrawing" class="drawing"></pre>
+
+          <div class="meta">
+            <p><strong>Hint:</strong> <span id="hint">-</span></p>
+            <p><strong>Wrong letters:</strong> <span id="wrongLetters">None</span></p>
+            <p><strong>Remaining guesses:</strong> <span id="remaining">6</span></p>
+          </div>
+        </div>
+
+        <div class="right card">
+          <div id="word" class="word"></div>
+          <p id="message" class="message"></p>
+          <div id="keyboard" class="keyboard"></div>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script src="script.js"></script>
